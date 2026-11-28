@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" aria-labelledby="t d">
+  <title id="t">Formation en ligne</title>
+  <desc id="d">Une personne assise à sa table, casque sur les oreilles, suit attentivement une formation sur son ordinateur portable.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b3a7d"/><stop offset="1" stop-color="#0f2556"/></linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc" stop-opacity=".35"/><stop offset="1" stop-color="#7dd3fc" stop-opacity="0"/></linearGradient>
+    <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9d8b4"/><stop offset="1" stop-color="#c9b185"/></linearGradient>
+  </defs>
+  <rect width="480" height="270" fill="url(#bg)"/>
+  <circle cx="60" cy="50" r="90" fill="#34d399" opacity=".10"/>
+  <circle cx="440" cy="40" r="70" fill="#c8962e" opacity=".12"/>
+  <!-- fenêtre -->
+  <rect x="24" y="26" width="92" height="104" rx="8" fill="#0b1f4a" opacity=".55"/>
+  <path d="M70 26v104M24 78h92" stroke="#2d4a86" stroke-width="3"/>
+  <circle cx="92" cy="52" r="9" fill="#f1d9a0" opacity=".85"/>
+  <!-- dossier de chaise -->
+  <rect x="168" y="62" width="144" height="178" rx="30" fill="#25407f"/>
+  <!-- corps -->
+  <path d="M158 240C158 188 190 158 240 158C290 158 322 188 322 240Z" fill="#0f8f69"/>
+  <path d="M214 160C220 176 260 176 266 160L252 150H228Z" fill="#e8f7f1"/>
+  <!-- cou -->
+  <rect x="226" y="128" width="28" height="30" rx="8" fill="#8a5738"/>
+  <!-- oreilles -->
+  <ellipse cx="205" cy="112" rx="7" ry="11" fill="#8a5738"/>
+  <ellipse cx="275" cy="112" rx="7" ry="11" fill="#8a5738"/>
+  <!-- tête -->
+  <ellipse cx="240" cy="108" rx="35" ry="41" fill="#9b6544"/>
+  <!-- cheveux -->
+  <path d="M205 104C203 70 224 60 241 60C259 60 277 71 275 104C267 90 254 84 240 84C226 84 213 90 205 104Z" fill="#1f1a17"/>
+  <!-- lueur de l'écran sur le visage -->
+  <!-- sourcils attentifs -->
+  <path d="M216 97L233 93M247 93L264 97" stroke="#1f1a17" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- yeux concentrés vers l'écran -->
+  <ellipse cx="226" cy="110" rx="4.6" ry="5.6" fill="#17120f"/>
+  <ellipse cx="254" cy="110" rx="4.6" ry="5.6" fill="#17120f"/>
+  <circle cx="227.6" cy="108.6" r="1.4" fill="#fff"/><circle cx="255.6" cy="108.6" r="1.4" fill="#fff"/>
+  <!-- nez et bouche -->
+  <path d="M240 112v12" stroke="#7a4a2e" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M231 132Q240 138 249 132" fill="none" stroke="#5a2d1b" stroke-width="3" stroke-linecap="round"/>
+  <!-- casque -->
+  <path d="M203 106C203 62 277 62 277 106" fill="none" stroke="#f1d9a0" stroke-width="7" stroke-linecap="round"/>
+  <rect x="193" y="98" width="16" height="32" rx="8" fill="#c8962e"/><rect x="271" y="98" width="16" height="32" rx="8" fill="#c8962e"/>
+  <rect x="197" y="103" width="8" height="22" rx="4" fill="#8a5f12"/><rect x="275" y="103" width="8" height="22" rx="4" fill="#8a5f12"/>
+  <path d="M200 128C200 146 220 150 232 146" fill="none" stroke="#17120f" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="233" cy="146" r="4.5" fill="#17120f"/>
+  <!-- ordinateur portable vu de dos -->
+  <path d="M176 176h128a8 8 0 0 1 8 8v48H168v-48a8 8 0 0 1 8-8Z" fill="#cbd5e1"/>
+  <path d="M176 176h128a8 8 0 0 1 8 8v6H168v-6a8 8 0 0 1 8-8Z" fill="#e2e8f0"/>
+  <circle cx="240" cy="208" r="12" fill="#047857"/><path d="M234 208l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- table -->
+  <rect x="0" y="232" width="480" height="38" fill="url(#desk)"/>
+  <rect x="0" y="232" width="480" height="5" fill="#b49a6c" opacity=".5"/>
+  <!-- cahier et stylo -->
+  <g transform="rotate(-4 118 240)"><rect x="84" y="226" width="68" height="20" rx="3" fill="#f6f3ec"/><path d="M92 233h50M92 239h38" stroke="#94a3b8" stroke-width="2"/><rect x="146" y="224" width="3" height="26" rx="1.5" fill="#c8962e" transform="rotate(14 147 237)"/></g>
+  <!-- tasse -->
+  <rect x="338" y="212" width="26" height="22" rx="5" fill="#f6f3ec"/><path d="M364 218h6a5 5 0 0 1 0 10h-6" fill="none" stroke="#f6f3ec" stroke-width="3"/>
+  <path d="M346 204c-4-6 4-8 0-14M356 204c-4-6 4-8 0-14" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+  <!-- plante -->
+  <rect x="408" y="206" width="34" height="28" rx="5" fill="#c8962e"/>
+  <path d="M425 206C410 190 408 168 418 154C426 170 430 186 425 206ZM425 206C440 192 450 172 444 156C434 168 428 188 425 206Z" fill="#34d399"/>
+  <!-- pastille « en direct » -->
+  <rect x="322" y="30" width="132" height="34" rx="17" fill="#ffffff" opacity=".95"/>
+  <circle cx="342" cy="47" r="6" fill="#ef4444"/>
+  <text x="356" y="52" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="14" fill="#0b1f4a">EN DIRECT</text>
+</svg>
