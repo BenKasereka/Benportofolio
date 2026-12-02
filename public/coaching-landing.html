@@ -261,7 +261,7 @@ header.site.scrolled{border-color:var(--line);box-shadow:0 8px 24px -16px rgba(1
 .person{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:16px;transition:transform .3s,box-shadow .3s}
 .person:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
 .person .top{display:flex;align-items:center;gap:15px}
-.avatar{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font:800 19px var(--font-h);color:#fff;background:linear-gradient(135deg,var(--emerald),var(--navy-2));flex:none;overflow:hidden;box-shadow:0 0 0 3px #fff,0 6px 18px rgba(11,31,74,.18)}
+.avatar{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font:800 19px var(--font-h);color:#fff;background:linear-gradient(135deg,var(--emerald),var(--navy-2));flex:none;overflow:hidden;box-shadow:0 0 0 3px #fff,0 6px 18px rgba(11,31,74,.18)}
 .avatar img{display:block;width:100%;height:100%;object-fit:cover}
 .person:nth-child(2) .avatar{background:linear-gradient(135deg,var(--gold),#8a5a10)}
 .person:nth-child(3) .avatar{background:linear-gradient(135deg,var(--navy-3),var(--emerald))}
@@ -630,7 +630,7 @@ footer a:hover{color:#fff}
     <span class="eyebrow rv">Ils sont passés par là</span>
     <h2 class="rv d1">Des candidats <em class="accent">accompagnés</em>, aujourd'hui en poste ou en progression.</h2>
     <p class="lead rv d2">Ces personnes ont suivi l'accompagnement de Benjamin. Leurs parcours détaillés sont ajoutés au fur et à mesure de leur validation.</p>
-    <p class="proof-note rv d2">Les portraits ci-dessous sont des illustrations.</p>
+    <p class="proof-note rv d2">Les portraits ci-dessous sont des illustrations (images fictives), pas des photos.</p>
     <div class="people" id="people"></div>
   </div>
 </section>
@@ -814,15 +814,18 @@ footer a:hover{color:#fff}
     {name:"Mapenzi Muliome", img:"images/people/mapenzi.svg", tag:"Accompagné par Benjamin", quote:"", badge:"",
       story:"<strong>Même situation :</strong> Mapenzi n'était pas sélectionné. <strong>Une fois orienté</strong>, il a commencé à être sélectionné.",
       chips:[["Une fois orienté",0],["A commencé à être sélectionné",1]]},
-    {name:"Vake Nzanzu", img:"images/people/vake.svg", tag:"Accompagné par Benjamin", quote:"", badge:""},
-    {name:"Modeste Bahati", img:"images/people/modeste.svg", tag:"Accompagné par Benjamin", quote:"", badge:"Actuellement en fonction"},
-    {name:"Junior Kamate", img:"images/people/junior.svg", tag:"Accompagné par Benjamin", quote:"", badge:""}
+    {name:"Vake Nzanzu", img:"images/people/vake.svg", tag:"Accompagné par Benjamin", quote:"", badge:"Actuellement en fonction",
+      story:"<strong>De la recherche d'emploi à la prise de fonction.</strong> Accompagné par Benjamin, Vake est aujourd'hui en poste."},
+    {name:"Modeste Bahati", img:"images/people/modeste.svg", tag:"Accompagné par Benjamin", quote:"", badge:"Actuellement en fonction",
+      story:"<strong>De la recherche d'emploi à la prise de fonction.</strong> Accompagné par Benjamin, Modeste est aujourd'hui en poste."},
+    {name:"Junior Kamate", img:"images/people/junior.svg", tag:"Accompagné par Benjamin", quote:"", badge:"Actuellement en fonction",
+      story:"<strong>De la recherche d'emploi à la prise de fonction.</strong> Accompagné par Benjamin, Junior est aujourd'hui en poste."}
   ];
   function initials(n){ return n.replace(/^IR\s+/i,"").split(/\s+/).map(function(w){return w[0];}).slice(0,2).join("").toUpperCase(); }
   var box = document.getElementById("people");
   PEOPLE.forEach(function(p, i){
     var el = document.createElement("article"); el.className = "person rv d" + (i % 4);
-    var top = '<div class="top"><div class="avatar" aria-hidden="true">'+(p.img ? '<img alt="" width="72" height="72" loading="lazy">' : initials(p.name))+'</div><div><h3></h3><div class="tag"></div></div></div>';
+    var top = '<div class="top"><div class="avatar" aria-hidden="true">'+(p.img ? '<img alt="" width="92" height="92" loading="lazy">' : initials(p.name))+'</div><div><h3></h3><div class="tag"></div></div></div>';
     el.innerHTML = top + (p.story ? '<p class="story"></p>' : '') + (p.chips ? '<div class="chips"></div>' : '') + (p.quote ? '<blockquote></blockquote>' : '') + (p.badge ? '<span class="badge"><svg><use href="#i-check"/></svg><span></span></span>' : '');
     if (p.img) el.querySelector(".avatar img").src = p.img;
     if (p.story) el.querySelector(".story").innerHTML = p.story;
