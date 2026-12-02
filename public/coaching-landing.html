@@ -194,6 +194,15 @@ header.site.scrolled{border-color:var(--line);box-shadow:0 8px 24px -16px rgba(1
 .count .u span{display:block;font:600 10.5px var(--font-h);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-l);margin-top:6px}
 .count .msg{align-self:center;font:700 15px var(--font-h);color:var(--navy)}
 .count-lab{display:block;font:700 12px var(--font-h);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+#countwrap{margin:0 0 26px}
+#countwrap .count-lab{color:#dc2626;font-weight:800;font-size:14px;letter-spacing:.14em;margin-bottom:12px}
+#countwrap .count{margin:0;gap:10px}
+#countwrap .count .u{min-width:72px;background:linear-gradient(180deg,#ef4444,#b91c1c);box-shadow:0 10px 24px rgba(220,38,38,.35);padding:14px 12px}
+#countwrap .count .u b{font-size:34px;font-weight:800}
+#countwrap .count .u span{color:#fff;opacity:.95}
+#countwrap .count .msg{color:#b91c1c;font-weight:800}
+@keyframes cdpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@media(prefers-reduced-motion:no-preference){#countwrap .count .u:last-child{animation:cdpulse 1s ease-in-out infinite}}
 
 /* Programme */
 .prog{background:var(--paper-2)}
@@ -375,6 +384,10 @@ footer a:hover{color:#fff}
 <section class="hero" id="accueil">
   <div class="wrap hero-grid">
     <div>
+      <div class="rv" id="countwrap">
+        <span class="count-lab">Début de la formation dans</span>
+        <div class="count" id="count" aria-live="off"></div>
+      </div>
       <div class="byline rv"><img src="images/benjamin-kasereka.jpg" alt="" width="46" height="46"><span><b>Ben. KASEREKA</b><small>Aujourd'hui expatrié · 10+ ans d'expérience</small></span></div>
       <span class="eyebrow rv" style="display:flex">Formation gratuite · Carrière humanitaire</span>
       <h1 class="rv d1">Et si votre CV était <em class="accent">la seule chose</em> qui vous empêche d'être rappelé ?</h1>
@@ -388,10 +401,6 @@ footer a:hover{color:#fff}
         <div class="when-i"><svg><use href="#i-pin"/></svg><div>7 au 11 décembre 2026<small>Du lundi au vendredi</small></div></div>
         <div class="when-i"><svg><use href="#i-target"/></svg><div>Dès 18h00 GMT<small>Heure de Greenwich</small></div></div>
         <div class="when-i"><svg><use href="#i-mic"/></svg><div>1h30 par soir<small>5 soirées de formation</small></div></div>
-      </div>
-      <div class="rv d3" id="countwrap">
-        <span class="count-lab">Début de la formation dans</span>
-        <div class="count" id="count" aria-live="off"></div>
       </div>
       <div class="cta-row rv d3">
         <a class="btn btn-primary js-wa js-magnet" href="#"><svg><use href="#i-wa"/></svg>Je m'inscris gratuitement</a>
