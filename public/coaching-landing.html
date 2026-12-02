@@ -261,12 +261,19 @@ header.site.scrolled{border-color:var(--line);box-shadow:0 8px 24px -16px rgba(1
 .person{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:16px;transition:transform .3s,box-shadow .3s}
 .person:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
 .person .top{display:flex;align-items:center;gap:15px}
-.avatar{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:800 19px var(--font-h);color:#fff;background:linear-gradient(135deg,var(--emerald),var(--navy-2));flex:none}
+.avatar{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font:800 19px var(--font-h);color:#fff;background:linear-gradient(135deg,var(--emerald),var(--navy-2));flex:none;overflow:hidden;box-shadow:0 0 0 3px #fff,0 6px 18px rgba(11,31,74,.18)}
+.avatar img{display:block;width:100%;height:100%;object-fit:cover}
 .person:nth-child(2) .avatar{background:linear-gradient(135deg,var(--gold),#8a5a10)}
 .person:nth-child(3) .avatar{background:linear-gradient(135deg,var(--navy-3),var(--emerald))}
 .person:nth-child(4) .avatar{background:linear-gradient(135deg,#7c3aed,var(--navy-2))}
 .person h3{font-size:19px}
 .person .tag{font:600 13.5px var(--font-b);color:var(--muted)}
+.person .story{margin:0;font:500 16px/1.6 var(--font-b);color:var(--ink,#1c2333)}
+.person .story strong{font-weight:800;color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;font:700 12.5px var(--font-h);padding:8px 13px;border-radius:999px;background:#eef2ff;color:var(--navy)}
+.chip.up{background:var(--emerald-50);color:var(--emerald-d)}
+.proof-note{margin:10px 0 0;font:600 13px var(--font-b);color:var(--muted)}
 .person blockquote{margin:0;font:italic 500 18px/1.5 var(--font-i);color:var(--navy)}
 .badge{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font:700 12.5px var(--font-h);padding:8px 14px;border-radius:999px;background:var(--emerald-50);color:var(--emerald-d)}
 .badge svg{width:15px;height:15px}
@@ -622,7 +629,8 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <span class="eyebrow rv">Ils sont passés par là</span>
     <h2 class="rv d1">Des candidats <em class="accent">accompagnés</em>, aujourd'hui en poste ou en progression.</h2>
-    <p class="lead rv d2">Ces personnes ont suivi l'accompagnement de Benjamin. Leurs témoignages écrits sont ajoutés au fur et à mesure de leur validation.</p>
+    <p class="lead rv d2">Ces personnes ont suivi l'accompagnement de Benjamin. Leurs parcours détaillés sont ajoutés au fur et à mesure de leur validation.</p>
+    <p class="proof-note rv d2">Les portraits ci-dessous sont des illustrations.</p>
     <div class="people" id="people"></div>
   </div>
 </section>
@@ -800,17 +808,25 @@ footer a:hover{color:#fff}
 
   // Personnes accompagnées. Pour ajouter un témoignage validé, renseigner « quote ».
   var PEOPLE = [
-    {name:"IR Lazare", tag:"Accompagné par Benjamin", quote:"", badge:""},
-    {name:"Vake Nzanzu", tag:"Accompagné par Benjamin", quote:"", badge:""},
-    {name:"Modeste Bahati", tag:"Accompagné par Benjamin", quote:"", badge:"Actuellement en fonction"},
-    {name:"Junior Kamate", tag:"Accompagné par Benjamin", quote:"", badge:""}
+    {name:"IR Lazare", img:"images/people/lazare.svg", tag:"Accompagné par Benjamin", quote:"", badge:"",
+      story:"<strong>Avant :</strong> Lazare n'avait jamais été sélectionné. <strong>Après seulement un mois</strong> d'accompagnement, il a commencé à être retenu sur plus de 3 offres par semaine, jusqu'à l'étape de l'entretien.",
+      chips:[["Après 1 mois",0],["3+ offres retenues par semaine",1],["Jusqu'à l'entretien",1]]},
+    {name:"Mapenzi Muliome", img:"images/people/mapenzi.svg", tag:"Accompagné par Benjamin", quote:"", badge:"",
+      story:"<strong>Même situation :</strong> Mapenzi n'était pas sélectionné. <strong>Une fois orienté</strong>, il a commencé à être sélectionné.",
+      chips:[["Une fois orienté",0],["A commencé à être sélectionné",1]]},
+    {name:"Vake Nzanzu", img:"images/people/vake.svg", tag:"Accompagné par Benjamin", quote:"", badge:""},
+    {name:"Modeste Bahati", img:"images/people/modeste.svg", tag:"Accompagné par Benjamin", quote:"", badge:"Actuellement en fonction"},
+    {name:"Junior Kamate", img:"images/people/junior.svg", tag:"Accompagné par Benjamin", quote:"", badge:""}
   ];
   function initials(n){ return n.replace(/^IR\s+/i,"").split(/\s+/).map(function(w){return w[0];}).slice(0,2).join("").toUpperCase(); }
   var box = document.getElementById("people");
   PEOPLE.forEach(function(p, i){
     var el = document.createElement("article"); el.className = "person rv d" + (i % 4);
-    var top = '<div class="top"><div class="avatar" aria-hidden="true">'+initials(p.name)+'</div><div><h3></h3><div class="tag"></div></div></div>';
-    el.innerHTML = top + (p.quote ? '<blockquote></blockquote>' : '') + (p.badge ? '<span class="badge"><svg><use href="#i-check"/></svg><span></span></span>' : '');
+    var top = '<div class="top"><div class="avatar" aria-hidden="true">'+(p.img ? '<img alt="" width="72" height="72" loading="lazy">' : initials(p.name))+'</div><div><h3></h3><div class="tag"></div></div></div>';
+    el.innerHTML = top + (p.story ? '<p class="story"></p>' : '') + (p.chips ? '<div class="chips"></div>' : '') + (p.quote ? '<blockquote></blockquote>' : '') + (p.badge ? '<span class="badge"><svg><use href="#i-check"/></svg><span></span></span>' : '');
+    if (p.img) el.querySelector(".avatar img").src = p.img;
+    if (p.story) el.querySelector(".story").innerHTML = p.story;
+    if (p.chips) p.chips.forEach(function(c){ var ch = document.createElement("span"); ch.className = "chip" + (c[1] ? " up" : ""); ch.textContent = c[0]; el.querySelector(".chips").appendChild(ch); });
     el.querySelector("h3").textContent = p.name;
     el.querySelector(".tag").textContent = p.tag;
     if (p.quote) el.querySelector("blockquote").textContent = "« " + p.quote + " »";
